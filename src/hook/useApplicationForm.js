@@ -11,7 +11,7 @@ export function useApplicationForm () {
       //The toast is called if there's a successful mutation
       toast.success('Application successfully submitted')
       // Invalidating the cache for a successful mutation
-      queryClient.invalidateQueries(['applicationFormData']) //This means: “Refresh this data because something changed.”
+      queryClient.invalidateQueries(['applicationForm']) //This means: “Refresh this data because something changed.”
     },
     onError: error => {
       toast.error(error.message) // Displaying error message if mutation fails i.e The error that comes from the API function

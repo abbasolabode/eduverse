@@ -1,6 +1,7 @@
 import { FaUserFriends } from "react-icons/fa";
 import { FaBookOpen } from "react-icons/fa6";
 import { GiAchievement } from "react-icons/gi";
+import { motion } from "framer-motion";
 
 const whyPathways = [
 	{
@@ -23,6 +24,16 @@ const whyPathways = [
 	},
 ];
 
+// Variants for the card animation
+const cardVariants = {
+	hidden: { opacity: 0, y: 40 },
+	visible: (i) => ({
+		opacity: 1,
+		y: 0,
+		transition: { delay: i * 0.2, duration: 0.6, ease: "easeOut" },
+	}),
+};
+
 export default function WhyChoosePathways() {
 	return (
 		<main className="min-w-full bg-gradient-to-br from-purple-50 via-pink-50 to-orange-50 flex flex-col items-center min-[24.375rem]:w-[24.375rem] min-[24.375rem]:pt-[3rem] min-[24.375rem]:pb-[3rem] min-[40rem]:w-[40rem] min-[64rem]:min-h-[24.125rem] min-[64rem]:pt-[5rem] min-[64rem]:pb-[5rem] min-[80rem]:w-[80rem] min-[80rem]:min-h-[24.125rem] min-[96rem]:w-[96rem]">
@@ -38,30 +49,44 @@ export default function WhyChoosePathways() {
 			</div>
 
 			{/* Centered Cards */}
-			<div className="min-w-full space-y-4 flex flex-col md:flex-row gap-4 justify-center items-center min-[64rem]:w-[60rem] min-[48rem]:w-[45rem]  min-[80rem]:gap-1  min-[80rem]:w-[76rem]">
-				{whyPathways.map((item) => (
-					<div
+			<motion.div
+				className="min-w-full space-y-4 flex flex-col md:flex-row gap-4 justify-center items-center min-[64rem]:w-[60rem] min-[48rem]:w-[45rem]  min-[80rem]:gap-1  min-[80rem]:w-[76rem]"
+				initial="hidden"
+				animate="visible"
+			>
+				{whyPathways.map((item, i) => (
+					<motion.div
 						key={item.id}
-						/* ADDED: transform + transition + hover + cursor + stacking */
+						custom={i}
+						variants={cardVariants}
+						whileHover={{
+							scale: 1.05,
+							y: -8,
+							boxShadow: "0px 12px 25px rgba(0,0,0,0.15)",
+						}}
 						className="min-h-[10.825rem] rounded-lg shadow-lg bg-white mx-4 min-[40rem]:w-[37rem] 
-              transform transition-transform duration-300 ease-in-out hover:scale-105 hover:shadow-2xl
+              transform transition-transform duration-300 ease-in-out 
               cursor-pointer relative z-10"
 					>
 						<div className="h-full flex flex-col items-center justify-around p-6 gap-4">
-							<div className="w-12 h-12 rounded-md flex justify-center items-center bg-gradient-to-br from-blue-500 to-purple-600">
+							<motion.div
+								whileHover={{ rotate: 12, scale: 1.1 }}
+								transition={{ type: "spring", stiffness: 300 }}
+								className="w-12 h-12 rounded-md flex justify-center items-center bg-gradient-to-br from-blue-500 to-purple-600"
+							>
 								{item.icon}
-							</div>
+							</motion.div>
 
-							<div className="text-center flex-col items-center justify-center ">
+							<div className="text-center flex-col items-center justify-center">
 								<h3 className="text-xl font-semibold  text-[#020817] ">
 									{item.title}
 								</h3>
 								<p className="text-sm text-[#4B5563] mt-2 ">{item.content}</p>
 							</div>
 						</div>
-					</div>
+					</motion.div>
 				))}
-			</div>
+			</motion.div>
 		</main>
 	);
 }

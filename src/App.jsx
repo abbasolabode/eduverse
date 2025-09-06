@@ -58,7 +58,6 @@ function App () {
             <ReactQueryDevtools initialIsOpen={false} />
             <BrowserRouter>
               <Routes>
-                OpenAI logo
                 <Route element={<AppLayout />}>
                   <Route index element={<Navigate replace to='home' />} />
                   <Route path='home' element={<Home />} />
@@ -115,7 +114,8 @@ function App () {
                   <Route path='assignmentForm' element={<AssignmentForm />} />
                   <Route path='password' element={<Password />} />
                 </Route>
-                <Route path='*' element={<PageNotFound />} />
+                <Route path='
+                *' element={<PageNotFound />} />
               </Routes>
             </BrowserRouter>
 

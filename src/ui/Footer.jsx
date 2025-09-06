@@ -139,7 +139,7 @@ export default function Footer() {
 	}
 
 	return (
-		<footer className="min-w-full min-h-[76.84375rem] bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 md:min-w-full overflow-hidden min-[24.375rem]:w-[24.375rem] min-[24.375rem]:pl-[1rem] min-[24.375rem]:pr-[1rem] min-[64rem]:w-[64rem] min-[64rem]:min-h-[38rem] min-[64rem]:pr-[2rem] min-[64rem]:pl-[2rem] min-[48rem]:w-[48rem]  min-[48rem]:min-h-[52.25rem]  min-[80rem]:w-[80rem] border">
+		<footer className="min-w-full min-h-[76.84375rem] bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 md:min-w-full overflow-hidden min-[24.375rem]:w-[24.375rem] min-[24.375rem]:pl-[1rem] min-[24.375rem]:pr-[1rem] min-[64rem]:w-[64rem] min-[64rem]:min-h-[38rem] min-[64rem]:pr-[2rem] min-[64rem]:pl-[2rem] min-[48rem]:w-[48rem] min-[48rem]:min-h-[52.25rem]  min-[80rem]:w-[80rem] ">
 			<div className=" min-h-[49.34rem] mx-auto gap-2 min-[24.375rem]:pt-[4rem] min-[24.375rem]:pb-[4rem] min-[64rem]:w-[60rem] min-[64rem]:flex min-[64rem]:min-h-[12.75rem] min-[64rem]:items-center min-[64rem]:gap-10  min-[48rem]:w-[45rem] min-[48rem]:grid min-[48rem]:grid-cols-2 min-[48rem]:min-h-[27rem] min-[80rem]:w-[76rem] min-[80rem]:gap-22">
 				{/* Campus Pathways */}
 				<div className=" min-h-[15.28rem] min-[24.375rem]:w-[22.375rem] min-[24.375rem]:min-h-[9rem] min-[64rem]:w-[13.5rem] min-[64rem]:min-h-[12.75rem] ">

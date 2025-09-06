@@ -45,9 +45,9 @@ export default function Navbar () {
   const [isOpen, setIsOpen] = useState(false)
 
   return (
-		<header className="min-w-full h-[4rem] bg-white fixed top-0 left-0 right-0 ring-2 ring-white/30 shadow-lg transition-shadow duration-300 z-50 min-[64rem]:flex min-[64rem]:items-center min-[64rem]:justify-around">
+		<header className="min-w-full h-[4rem] bg-white fixed top-0 left-0 right-0 ring-2 ring-white/30 shadow-lg transition-shadow duration-300 z-50  min-[64rem]:w-[64rem] min-[64rem]:flex min-[64rem]:items-center min-[64rem]:justify-between min-[64rem]:pl-[2rem] min-[64rem]:pr-[2rem]">
 			{/* Container For logo & button */}
-			<div className="min-h-[2.25rem] px-[2rem] py-[1rem] flex justify-between items-center">
+			<div className="min-h-[2.25rem] py-[1rem] flex justify-between items-center">
 				<Logo />
 
 				{/* Button to open the menu for mobile */}
@@ -108,8 +108,8 @@ export default function Navbar () {
 			</AnimatePresence>
 
 			{/* Desktop navigation */}
-			<div className="hidden min-[64rem]:flex  items-center justify-end min-[64rem]:w-[64rem] overflow-hidden">
-				<div className="items-center justify-between min-[40rem]:flex">
+			<div className="hidden min-[64rem]:flex items-center  justify-end min-[64rem]:w-[64rem] overflow-hidden">
+				<div className="items-center justify-around  min-[40rem]:flex min-[64rem]:w-[38.345625rem min-[64rem]:min-h-[2.5rem] gap-10 ">
 					{navItems.map((item) => (
 						<Link
 							key={item.id}

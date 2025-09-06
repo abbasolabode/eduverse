@@ -6,7 +6,6 @@ export function useGetAssignment(){
      queryKey: ["uploadAssignments"],
      queryFn: getAssignment,
     })
-
     
     return {data, isLoading};
 }

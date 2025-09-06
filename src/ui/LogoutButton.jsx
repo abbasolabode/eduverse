@@ -13,7 +13,7 @@ export default function LogoutButton({ stuLogoutStyle, lectBtnStyle }) {
 			<span className="md:min-w-[1.8125rem] flex items-center md:min-h-[1.375rem] text-red-500">
 				<MdLogout />
 			</span>
-			<p className="text-red-500 font-lato font-medium text-sm">Logout</p>
+			<p className="min-[24.375rem]:hidden text-red-500 font-lato font-medium text-sm min-[48rem]:block">{stuLogoutStyle ? "Logout" : ""}</p>
 		</button>
 	);
 }

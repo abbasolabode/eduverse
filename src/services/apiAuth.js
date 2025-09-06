@@ -25,7 +25,6 @@ export async function loginUser({ email, password }) {
 
 
 
-
 /////////////////// GET EXISTING USER IF THE USER EXISTS ///////////////////////////////
 //The getCurrentUser function is responsible for checking if the user is logged in and fetching their data
 //It checks the session and retrieves the user data if a session exists i.e session means that there's an existing

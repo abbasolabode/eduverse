@@ -5,8 +5,7 @@ import Spinner from "./Spinner";
 
 export default function Assignments() {
 
-	const {data:  assignments = [], isLoading} = useGetAssignment()
-	console.log(assignments);
+	const {data: assignments = [], isLoading} = useGetAssignment();
 
 
 	if (isLoading)
@@ -16,16 +15,16 @@ export default function Assignments() {
 
 		
 	return (
-		<div className="min-w-full md:min-w-[44.875rem]  flex flex-col gap-6 bg-indigo-100 items-center justify-center pl-6 pr-6 pt-8 pb-8 mt-5 min-[64rem]:w-[64rem] ">
+		<div className="min-w-full  flex flex-col gap-6 bg-indigo-100 items-center justify-center pl-6 pr-6 pt-8 pb-8 mt-5 min-[64rem]:w-[64rem] ">
 			{assignments?.map((assignment) => (
 				<div
 					key={assignment.id}
-					className="md:min-w-[41.875rem] rounded-lg shadow-lg  bg-white min-[64rem]:w-[60rem]"
+					className="rounded-lg shadow-lg  bg-white min-[64rem]:w-[60rem]"
 				>
-					<div className=" md:min-w-[41.875rem] md:min-h-[6.125rem] md:pl-6 md:pr-6 md:pt-6 md:pb-6  justify-between items-center p-4">
+					<div className=" justify-between items-center">
 						<div className="flex items-center justify-between p-4 gap-2">
 							<span>
-								<h3 className="text-[1.5rem] text-[#020817] md:min-h-[1.4rem] font-lato font-semibold">
+								<h3 className="text-[1.5rem] text-[#020817] font-lato font-semibold">
 									{assignment?.selectCourse}
 								</h3>
 								<p className="text-[#64748B]">{assignment?.assignmentTitle}</p>

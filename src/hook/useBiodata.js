@@ -10,6 +10,7 @@ export function useBiodata(){
         queryKey: ['biodataForm'],
         queryFn: getBiodataForm,
     })
+    console.log(biodata)
 
     return {biodata, isLoading};
 }

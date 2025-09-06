@@ -1,7 +1,7 @@
 import { FaGraduationCap, FaBook, FaUser } from "react-icons/fa6";
 import Navbar from "../../ui/Navbar";
 import Footer from "../../ui/Footer";
-import { Link } from "react-router-dom";
+import { NavLink, Link } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { useSignup } from "../../hook/useSignUp";
 
@@ -39,21 +39,21 @@ export default function StudentSignupForm() {
 	//Return the JSX for the Student Signup Form
 	//This form allows students to create an account by providing their details
 	return (
-		<div className="min-w-full sm:min-w-full  min-h-screen border flex flex-col bg-gradient-to-br from-green-900/80 via-blue-900/70 to-purple-900/80 ">
+		<div className="min-w-full min-h-screen flex flex-col gap-4 mx-auto items-center bg-gradient-to-br from-green-900/80 via-blue-900/70 to-purple-900/80 min-[40rem]:w-[40rem] ">
 			<div className="fixed w-full z-50">
 				<Navbar />
 			</div>
 
 			{/* Heading */}
-			<div className="min-w-full sm:w-[32rem] sm:min-h-[9.25rem] mt-[10rem]">
-				<div className="w-full sm:min-w-full sm:min-h-[9.25rem] flex flex-col items-center  text-center">
-					<div className="w-[4rem] min-h-[4rem] flex items-center justify-center rounded-full  bg-gradient-to-br from-green-600 to-blue-600 ">
+			<div className="w-full min-[24.375rem]:w-[23.375rem] mt-20  min-[40rem]:w-[32rem] min-[40rem]:min-h-[9.25rem]">
+				<div className="w-full flex flex-col items-center text-center">
+					<div className="w-[3rem] min-h-[3rem] flex items-center justify-center rounded-full bg-gradient-to-br from-green-600 to-blue-600 ">
 						<FaGraduationCap className="w-[2rem] min-h-[2rem] text-white" />
 					</div>
-					<h2 className="min-w-full text-white sm:min-w-[32rem] min-h-[2.25rem] text-[1.875rem] font-bold font-lato ">
+					<h2 className="min-w-full text-white min-h-[2.25rem] text-[1.875rem] font-bold font-lato  min-[40rem]:text-[1.875em]">
 						Join Campus Pathways
 					</h2>
-					<p className="min-w-full sm:min-w-[32rem] text-white min-h-[1.5rem] font-lato font-light">
+					<p className="min-w-full text-white min-h-[1.5rem] font-lato font-light">
 						Create your account to get started
 					</p>
 				</div>
@@ -62,56 +62,61 @@ export default function StudentSignupForm() {
 			{/* Form section */}
 			<form
 				onSubmit={handleSubmit(onSubmit)}
-				className="min-w-full min-h-[34.75rem] sm:min-w-[32rem] pl-[1.5rem] pr-[1.5rem] pb-[1.5rem] "
+				className="min-w-full mt-8 min-[24.375rem]:min-h-screen min-[24.375rem]:w-[24.375rem] flex flex-col items-center mx-auto min-[40rem]:w-[40rem] min-[40rem]:min-h-[40.25rem]"
 			>
-				<div className="pl-[1.5rem] pr-[1.5rem] pb-[1.5rem] shadow-xl rounded-md bg-white/80 backdrop-blur-sm">
-					<div className="min-w-full  min-h-[6.5rem] sm:min-w-[29rem] flex flex-col items-center justify-center gap-2 font-lato">
-						<h2 className="text-[1.5rem] text-[#020817] font-semibold">
-							Create Account
-						</h2>
-						<p className="text-[0.875rem] text-[#64748B] font-light">
+				<div className=" w-full  min-[24.375rem]:w-[22.375rem] flex flex-col mx-auto items-center gap-4 pl-[1rem] pt-[1.5rem] pb-[1rem] pr-[1rem] bg-white/80 rounded-xl shadow-2xl min-[40rem]:w-[32rem] min-[40rem]:pl-[1.5rem] min-[40rem]:pr-[1.5rem]">
+					<div className="min-[24.375rem]:w-[22.375rem] min-[24.375rem]:min-h-[3.25rem] flex flex-col items-center justify-center  min-[40rem]:w-[32rem]  min-[40rem]:min-h-[6.75rem] ">
+						<h2 className="text-2xl font-semibold">Create Account</h2>
+						<p className="text-sm text-gray-600">
 							Choose your account type and fill in your details
 						</p>
 					</div>
 
 					{/* Links for student and lecturer */}
-					<div className="min-w-full sm:min-w-[29rem] bg-white/80 sm:pl-[0.25rem] sm:pr-[0.25rem] sm:pt-[0.25rem] sm:pb-[0.25rem] min-h-[2rem] flex justify-center gap-2 items-center rounded-sm">
+					<div className="min-[24.375rem]:w-[19.875rem] justify-center gap-3 flex items-center pl-[0.25rem] pt-[0.25rem] pb-[0.25rem] pr-[0.25rem] bg-gray-200/80 rounded-md  min-[40rem]:w-[29rem] min-[40rem]:pl-[1.5rem] min-[40rem]:pr-[1.5rem]  ">
 						{/* Student Link */}
-						<div className="bg-rose-400/50 min-w-full sm:min-w-[14.25rem] sm:min-h-[1.25rem] sm:pt-[0.375rem] sm:pb-[0.375rem] sm:pl-[0.75rem] sm:pr-[0.75rem] rounded-sm focus-visible:outline-none h-10 hover:bg-blue-600 active:bg-blue-700 active:scale-95 active:shadow-inner active:shadow-blue-800/30 transition-all duration-100 ">
-							<Link
-								to="/studentSignup"
-								className="min-w-full sm:min-w-[14.25rem] text-center sm:min-h-[1.25rem] flex items-center justify-center"
-							>
-								<div className="flex justify-center items-center gap-2">
-									<FaUser className="text-[#64748B] " />
-									<p className=" font-lato font-semibold">Student</p>
-								</div>
-							</Link>
-						</div>
 
-						{/* Lecturer Link */}
-						<div className="bg-indigo-400/50 min-w-full sm:min-w-[14.25rem] sm:min-h-[1.25rem] sm:pt-[0.375rem] sm:pb-[0.375rem] sm:pl-[0.75rem] sm:pr-[0.75rem] rounded-sm focus-visible:outline-none h-10 hover:bg-blue-600 active:bg-blue-700 active:scale-95 active:shadow-inner active:shadow-blue-800/30 transition-all duration-100 ">
-							<Link
-								to="/lecturerSignup"
-								className="min-w-full sm:min-w-[14.25rem] text-center sm:min-h-[1.25rem] flex items-center justify-center  "
+						<div className="min-[24.375rem]:w-[8.4375rem] min-[24.375rem]:min-h-[1.25rem] rounded-md  min-[40rem]:w-[14.25rem] ">
+							<NavLink
+								role="tab"
+								to="/studentSignup"
+								className={({ isActive }) =>
+									`flex items-center justify-center gap-1 ${
+										isActive
+											? " bg-white/80 rounded-md px-2 py-1 text-gray-600 shadow-2xl"
+											: "text-gray-600"
+									}`
+								}
 							>
-								<div className="flex justify-center items-center gap-2">
-									<FaBook className="text-[#64748B] font-bold " />
-									<p className=" font-lato font-semibold">Lecturer</p>
-								</div>
-							</Link>
+								<FaUser />
+								<p className="font-semibold">Student</p>
+							</NavLink>
+						</div>
+						{/* Lecturer Link */}
+						<div className="min-[24.375rem]:w-[8.4375rem] min-[24.375rem]:min-h-[1.25rem] rounded-md min-[40rem]:w-[14.25rem] ">
+							<NavLink
+								role="tab"
+								to="/lecturerSignup"
+								className={({ isActive }) =>
+									`flex items-center gap-1 justify-center ${
+										isActive
+											? "text-gray-600 bg-white/80 rounded-md px-2 py-1 shadow-2xl"
+											: "text-gray-600"
+									}`
+								}
+							>
+								<FaBook />
+								<p className="font-semibold">Lecturer</p>
+							</NavLink>
 						</div>
 					</div>
 
 					{/* Form input fields */}
-					<div className="min-w-full sm:min-w-[32rem] min-h-[43.75rem] flex flex-col gap-3 mt-[1rem]">
+					<div className="min-[24.375rem]:w-[20.375rem] min-[24.375em]:min-h-[47.9rem] min-[40rem]:w-[32rem]  min-[40rem]:pl-[1.5rem] min-[40rem]:pr-[1.5rem] ">
 						{/* Fist name */}
-						<div className="min-w-full min-h-[4.5rem] sm:min-w-[14rem] flex gap-2  justify-center">
-							<div className="min-w-full sm:min-w-[14rem] min-h-[2.5rem] flex flex-col gap-2 ">
-								<label
-									htmlFor="firstName"
-									className="text-[#020817] w-[5.3rem] font-lato font-semibold min-h-[1.15625rem]"
-								>
+						<div className="min-[24.375rem]:w-[20.375rem] min-[24.375rem]:min-h-[4.5rem] flex flex-col gap-3 min-[40rem]:w-[32rem] min-[40rem]:flex-row items-center ">
+							<div className="min-[24.375rem]:w-[20.375rem] flex flex-col gap-3 min-[40rem]:w-[14rem]  ">
+								<label htmlFor="firstName" className="font-semibold">
 									First Name
 								</label>
 								<input
@@ -124,19 +129,16 @@ export default function StudentSignupForm() {
 									{...register("firstName", {
 										required: "This field is required",
 									})}
-									className="min-w-full sm:min-w-[14rem] min-h-[2.5rem] rounded-md sm:pl-[2.5rem] sm:pr-[0.75rem] sm:pt-[0.5rem] sm:pb-[0.5rem] border outline-none bg-transparent  focus:ring-black"
+									className="min-[24.375rem]:w-[20.375rem] pl-[2.5rem] pt-[0.5rem] pb-[0.5rem] pr-[0.75rem] rounded-sm outline-none hover:ring-black hover:ring bg-white/80 min-[40rem]:w-[14rem]"
 								/>
-								<small className="font-lato text-[0.85rem] text-red-500">
+								<small className="">
 									{errors?.firstName && errors?.firstName?.message}
 								</small>
 							</div>
 
 							{/* Last name */}
-							<div className="min-w-full sm:min-w-[14rem] min-h-[2.5rem] flex flex-col gap-2 ">
-								<label
-									htmlFor="lastName"
-									className="text-[#020817] w-[5.3rem] font-lato font-semibold min-h-[1.15625rem]"
-								>
+							<div className="min-[24.375rem]:w-[20.375rem] flex flex-col gap-3  min-[40rem]:w-[14rem]">
+								<label htmlFor="lastName" className="font-semibold">
 									Last Name
 								</label>
 								<input
@@ -147,7 +149,7 @@ export default function StudentSignupForm() {
 									{...register("lastName", {
 										required: "This field is required",
 									})}
-									className="min-w-full sm:min-w-[14rem] min-h-[2.5rem] rounded-md sm:pl-[2.5rem] sm:pr-[0.75rem] sm:pt-[0.5rem] sm:pb-[0.5rem] border outline-none bg-transparent focus:ring-black"
+									className="min-[24.375rem]:w-[20.375rem] pl-[2.5rem] pt-[0.5rem] pb-[0.5rem] pr-[0.75rem] rounded-sm outline-none hover:ring-black hover:ring bg-white/80  min-[40rem]:w-[14rem]  "
 								/>
 								<small className="font-lato text-[0.85rem] text-red-500">
 									{errors?.lastName && errors?.lastName?.message}
@@ -156,11 +158,8 @@ export default function StudentSignupForm() {
 						</div>
 
 						{/* email */}
-						<div className="min-w-full sm:min-w-[29rem] min-h-[4.5rem]  sm:pl-[2.5rem] sm:pr-[0.75rem] sm:pt-[0.5rem] sm:pb-[0.5rem]">
-							<label
-								htmlFor="email"
-								className="text-[#020817] w-[5.3rem] font-lato font-semibold min-h-[1.15625rem]"
-							>
+						<div className="min-[24.375rem]:w-[20.375rem] flex flex-col gap-3 min-[40rem]:w-[29rem]">
+							<label htmlFor="email" className="font-semibold">
 								email
 							</label>
 							<input
@@ -175,7 +174,7 @@ export default function StudentSignupForm() {
 										message: "Invalid email address",
 									},
 								})}
-								className="min-w-full sm:min-w-full min-h-[2.5rem] border rounded-md outline-none bg-transparent focus:ring-black focus:ring-offset-4 placeholder:pl-3"
+								className="min-[24.375rem]:w-[20.375rem] pl-[2.5rem] pt-[0.5rem] pb-[0.5rem] pr-[0.75rem] rounded-sm outline-none hover:ring-black hover:ring bg-white/80 min-[40rem]:w-[29rem]"
 							/>
 							<small className="font-lato text-[0.85rem] text-red-500">
 								{errors?.email && errors?.email?.message}
@@ -183,11 +182,8 @@ export default function StudentSignupForm() {
 						</div>
 
 						{/* student Id */}
-						<div className="min-w-full sm:min-w-[29rem] min-h-[4.5rem] sm:pl-[2.5rem] sm:pr-[0.75rem] sm:pt-[0.5rem] sm:pb-[0.5rem]">
-							<label
-								htmlFor="studentId"
-								className="text-[#020817] w-[5.3rem] font-lato font-semibold min-h-[1.15625rem]"
-							>
+						<div className="min-[24.375rem]:w-[20.375rem] flex flex-col gap-3 min-[40rem]:w-[29rem]">
+							<label htmlFor="studentId" className="font-semibold">
 								Student ID
 							</label>
 							<input
@@ -198,7 +194,7 @@ export default function StudentSignupForm() {
 								{...register("studentId", {
 									required: "This field is required",
 								})}
-								className="min-w-full sm:min-w-full min-h-[2.5rem] border rounded-md outline-none bg-transparent focus:ring-black focus:ring-offset-4 placeholder:pl-3"
+								className="min-[24.375rem]:w-[20.375rem] pl-[2.5rem] pt-[0.5rem] pb-[0.5rem] pr-[0.75rem] rounded-sm outline-none hover:ring-black hover:ring bg-white/80 min-[40rem]:w-[29rem]"
 							/>
 							<small className="font-lato text-[0.85rem] text-red-500">
 								{errors?.studentId && errors?.studentId?.message}
@@ -206,11 +202,8 @@ export default function StudentSignupForm() {
 						</div>
 
 						{/* Date of Birth*/}
-						<div className="min-w-full sm:min-w-[29rem] min-h-[4.5rem] sm:pl-[2.5rem] sm:pr-[0.75rem] sm:pt-[0.5rem] sm:pb-[0.5rem]">
-							<label
-								htmlFor="dob"
-								className="text-[#020817] w-[5.3rem] font-lato font-semibold min-h-[1.15625rem]"
-							>
+						<div className="min-[24.375rem]:w-[20.375rem] flex flex-col gap-3 min-[40rem]:w-[29rem]">
+							<label htmlFor="dob" className="font-semibold">
 								Date of Birth
 							</label>
 							<input
@@ -220,18 +213,15 @@ export default function StudentSignupForm() {
 								{...register("dob", {
 									required: "This field is required",
 								})}
-								className="min-w-full sm:min-w-full min-h-[2.5rem] border font-lato rounded-md outline-none bg-transparent focus:ring-black focus:ring-offset-4 placeholder:pl-3"
+								className="min-[24.375rem]:w-[20.375rem] pl-[2.5rem] pt-[0.5rem] pb-[0.5rem] pr-[0.75rem] rounded-sm outline-none hover:ring-black hover:ring bg-white/80 min-[40rem]:w-[29rem]"
 							/>
 							<small className="font-lato text-[0.85rem] text-red-500">
 								{errors?.dob && errors?.dob?.message}
 							</small>
 						</div>
 
-						<div className="min-w-full sm:min-w-[29rem] min-h-[4.5rem] sm:pl-[2.5rem] sm:pr-[0.75rem] sm:pt-[0.5rem] sm:pb-[0.5rem]">
-							<label
-								htmlFor="password"
-								className="text-[#020817] w-[5.3rem] font-lato font-semibold min-h-[1.15625rem]"
-							>
+						<div className="min-[24.375rem]:w-[20.375rem] flex flex-col gap-2 min-[40rem]:w-[29rem]">
+							<label htmlFor="password" className="font-semibold">
 								password (min 6 characters)
 							</label>
 							<input
@@ -247,18 +237,15 @@ export default function StudentSignupForm() {
 										message: "Password needs a minimum of 6 characters",
 									},
 								})}
-								className="min-w-full sm:min-w-full min-h-[2.5rem] font-lato border rounded-md outline-none bg-transparent focus:ring-black focus:ring-offset-4 placeholder:pl-3"
+								className="min-[24.375rem]:w-[20.375rem] pl-[2.5rem] pt-[0.5rem] pb-[0.5rem] pr-[0.75rem] rounded-sm outline-none hover:ring-black hover:ring bg-white/80 min-[40rem]:w-[29rem]"
 							/>
 							<small className="font-lato text-[0.85rem] text-red-500">
 								{errors?.password && errors?.password?.message}
 							</small>
 						</div>
 
-						<div className="min-w-full sm:min-w-[29rem] min-h-[4.5rem] sm:pl-[2.5rem] sm:pr-[0.75rem] sm:pt-[0.5rem] sm:pb-[0.5rem]">
-							<label
-								htmlFor="confirmPassword"
-								className="text-[#020817] w-[5.3rem] font-lato font-semibold min-h-[1.15625rem]"
-							>
+						<div className="min-[24.375rem]:w-[20.375rem] flex flex-col gap-2  min-[40rem]:w-[29rem]">
+							<label htmlFor="confirmPassword" className="font-semibold">
 								Confirm Password
 							</label>
 
@@ -276,7 +263,7 @@ export default function StudentSignupForm() {
 									validate: (value) =>
 										value === getValues().password || "Passwords need to match",
 								})}
-								className="min-w-full sm:min-w-full min-h-[2.5rem] font-lato border rounded-md outline-none bg-transparent focus:ring-black focus:ring-offset-4 placeholder:pl-3"
+								className="min-[24.375rem]:w-[20.375rem] pl-[2.5rem] pt-[0.5rem] pb-[0.5rem] pr-[0.75rem] rounded-sm outline-none hover:ring-black hover:ring bg-white/80  min-[40rem]:w-[29rem]"
 							/>
 							<small className="font-lato text-[0.85rem] text-red-500">
 								{errors?.confirmPassword && errors?.confirmPassword?.message}
@@ -284,19 +271,25 @@ export default function StudentSignupForm() {
 						</div>
 
 						{/* Button */}
-						<div className="min-w-full sm:min-w-[29rem] min-h-[4.5rem] sm:pl-[2.5rem] sm:pr-[0.75rem] sm:pt-[0.5rem] sm:pb-[0.5rem]  ">
+						<div className="min-[24.375rem]:w-[20.375rem] flex flex-col items-center mt-5 gap-2 min-[40rem]:w-[29rem]">
 							<button
 								disabled={formState.isSubmitting || isPending}
-								className="min-w-full sm:min-w-full min-h-[2.5rem] border rounded-md font-lato  bg-gradient-to-r from-blue-600 to-purple-600  text-white outline-none text-sm"
+								className="bg-gradient-to-r from-blue-600 to-purple-600 
+             min-[24.375rem]:w-[18.375rem] 
+             pl-[2.5rem] pt-[0.5rem] pb-[0.5rem] pr-[0.75rem] 
+             rounded-md font-semibold text-white 
+             hover:from-blue-700 hover:to-purple-700 
+             disabled:opacity-50 disabled:cursor-not-allowed
+             transition-all duration-300  min-[40rem]:w-[29rem]"
 							>
 								{isPending || formState.isSubmitting
 									? "Creating account... please wait"
 									: "Create Student Account"}
 							</button>
 						</div>
-						<span className="min-w-full sm:min-w-[29rem] text-center font-lato font-light text-sm mt-[-1rem]">
-							Already have an account?
-							<Link to="/studentLogin" className="font-semibold text-blue-500">
+						<span className="min-w-full text-center flex justify-center mt-8 gap-1">
+							Already have an account?{" "}
+							<Link to="/studentLogin" className="text-blue-600 font-semibold">
 								Sign in here
 							</Link>
 						</span>

@@ -3,6 +3,8 @@ import supabase, { supabaseUrl } from "./supabase";
 // Function to fetch the biodata form
 export async function getBiodataForm() {
 	const { data, error } = await supabase.from("biodataForm").select("*");
+  
+  if(!data) return null;
 
 	if (error) {
 		console.error("Error fetching biodata:", error);
@@ -27,7 +29,7 @@ export async function updateBiodataForm(biodataForm) {
   // 3. Upload with error handling
   const { error: uploadError } = await supabase.storage
     .from('biodataformphoto')
-    .upload(imageName, biodataForm.photo, { //The imageName represent the key in the supabse bucket storage
+    .upload(imageName, biodataForm?.photo, { //The imageName represent the key in the supabse bucket storage
       contentType: biodataForm.photo.type,
     });
 
@@ -36,6 +38,7 @@ export async function updateBiodataForm(biodataForm) {
     console.error("Storage error:", uploadError);
     throw new Error(`Upload failed: ${uploadError.message}`);
   }
+
 
   // 4. Save imageUrl
   //	https://rcxyqdqxoxuysuvwgfog.supabase.co/storage/v1/object/public/biodataformphoto/1754702793370-FB_IMG_1688810904320.jpg

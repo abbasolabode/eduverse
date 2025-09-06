@@ -12,7 +12,7 @@ export function useSignup() {
     mutationFn: signupApi,
     //The first argument (user) in the onSuccess function is the resolved response from the API function, the second argument(variables) is the actual form data automatically passed to the onSuccess handler 
     onSuccess: (user, variables) => {
-      toast.success(`You've successfully created an account`);
+      toast.success(`You've successfully created an account. You're welcome to Campus Pathways`);
       //Determine the route/navigation based on the userType i.e the userType can either be "student" or "lecturer"
       //If userType is "student", navigate to studentDashboard, otherwise navigate to lecturerDashboard
       variables?.userType === "student" ? navigate("/studentDashboard", { replace: true }) : navigate("/lecturerDashboard", { replace: true });
@@ -22,7 +22,7 @@ export function useSignup() {
     }
   })
 
-  //Returned values from the custom h0000000000000000000000000000000000000000000000000000000ook function 
+  //Returned values from the custom hook function 
   return { signup, isPending };
 }
 
